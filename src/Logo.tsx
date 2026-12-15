@@ -1,0 +1,1 @@
+export default function Logo({w=260}:{w?:number}){return<img src="/logo.jpg" alt="256 EXPRESS – We collect to deliver" width={w} height={Math.round(w*0.699)} style={{height:'auto',maxWidth:'100%'}} className="mx-auto"/>}
