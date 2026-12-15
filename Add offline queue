@@ -1,0 +1,40 @@
+VITE_SUPABASE_URL=https://tyclqwxrfanwetjkbsxf.supabase.co
+VITE_SUPABASE_ANON_KEY=sb_publishable_pVFMUHeDc3XNoc-3gSrS1A_u9Hl60Av
+
+VITE_SUPABASE_URL=https://tyclqwxrfanwetjkbsxf.supabase.co
+VITE_SUPABASE_ANON_KEY=sb_publishable_pVFMUHeDc3XNoc-3gSrS1A_u9Hl60Av
+
+<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="theme-color" content="#f97316"/><link rel="manifest" href="/manifest.webmanifest"/><link rel="icon" href="/icon.svg"/>
+<title>256 EXPRESS – We collect to deliver</title></head><body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>
+
+{"name":"256-express","private":true,"version":"0.1.0","type":"module",
+"scripts":{"dev":"vite","build":"vite build","typecheck":"tsc","preview":"vite preview"},
+"dependencies":{"@supabase/supabase-js":"^2.45.0","react":"^18.3.1","react-dom":"^18.3.1","react-router-dom":"^6.26.0","jspdf":"^2.5.1","qrcode":"^1.5.4"},
+"devDependencies":{"@types/react":"^18.3.3","@types/react-dom":"^18.3.0","@types/qrcode":"^1.5.5","@vitejs/plugin-react":"^4.3.1","autoprefixer":"^10.4.20","postcss":"^8.4.41","tailwindcss":"^3.4.10","typescript":"^5.5.4","vite":"^5.4.2"}}
+
+export default {plugins:{tailwindcss:{},autoprefixer:{}}}
+
+# 256 EXPRESS – deploy guide
+## 1. Supabase
+1. SQL Editor: paste and run `supabase.sql` ONCE (fresh project).
+2. Authentication > Providers: Email ON, "Confirm email" ON. Authentication > URL Configuration: Site URL = your Vercel URL; add `https://YOUR-APP.vercel.app/**` to Redirect URLs.
+3. Authentication > Email Templates > Magic Link: make the body show the code: `Your code: {{ .Token }}`. Set OTP expiry to 300 seconds (Auth > Providers > Email). Auth > Rate Limits: keep the defaults or lower them.
+4. Authentication > Users > Add user: email `rzgedtech@gmail.com`, tick Auto Confirm. (No password needed; admin signs in with the emailed code at `/admin-login`.)
+5. Default Supabase email is heavily limited. For real use set up custom SMTP (Auth > SMTP Settings).
+## 2. Vercel
+Import the repo or upload this folder. Framework Vite, build `npm run build`, output `dist`. Add env vars `VITE_SUPABASE_URL` (project URL WITHOUT /rest/v1/) and `VITE_SUPABASE_ANON_KEY` (publishable key). Deploy.
+## 3. PWA
+Open the https URL on Android Chrome (Install app) or iOS Safari (Share > Add to Home Screen).
+## 4. Test list
+Register, verify email, login, submit request with photo, admin approve, assign agent, set status through Item Collected, record cash, download invoice PDF, scan QR, address change quote and confirm, wrong OTP, expired OTP, wrong password, offline reload.
+## Not built / needs you
+Agent login screen, push notifications, WhatsApp/Telegram/Instagram/Facebook API sending (channels are stored only), sync queue for offline actions, Arabic/French translations, real 3D art. Licences must be verified before calling this an authorised international shipping service.
+
+export default {content:['./index.html','./src/**/*.{ts,tsx}'],theme:{extend:{colors:{brand:{blue:'#7ab8ee',orange:'#f97316'}}}},plugins:[]}
+
+{"compilerOptions":{"target":"ES2020","module":"ESNext","moduleResolution":"bundler","jsx":"react-jsx","strict":true,"skipLibCheck":true,"noEmit":true,"types":["vite/client"]},"include":["src"]}
+
+{"rewrites":[{"source":"/((?!sw.js|manifest.webmanifest|icon.svg|assets/).*)","destination":"/"}]}
+
+import {defineConfig} from 'vite';import react from '@vitejs/plugin-react';export default defineConfig({plugins:[react()]});
